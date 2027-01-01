@@ -4,6 +4,8 @@ import RestaurantCard from './RestaurantCard';
 
 export default function FeaturedRestaurants({
   restaurants,
+  selectedCity,
+  hasCityRestaurants,
   activeCategory,
   searchQuery,
   onResetFilters,
@@ -21,13 +23,15 @@ export default function FeaturedRestaurants({
               Featured Ethiopian Restaurants
             </h2>
             <p className="text-sm text-charcoal/70 mt-1">
-              {activeCategory === 'All' && !searchQuery.trim()
-                ? 'Trusted Addis Ababa kitchens delivering hot meals with transparent ETB fees.'
-                : `Showing ${restaurants.length} matching restaurant${
-                    restaurants.length === 1 ? '' : 's'
-                  }${activeCategory !== 'All' ? ` in ${activeCategory}` : ''}${
-                    searchQuery.trim() ? ` for "${searchQuery.trim()}"` : ''
-                  }.`}
+              {!hasCityRestaurants
+                ? `We are onboarding partner kitchens in ${selectedCity} — check back soon.`
+                : activeCategory === 'All' && !searchQuery.trim()
+                  ? `Trusted ${selectedCity} kitchens delivering hot meals with transparent ETB fees.`
+                  : `Showing ${restaurants.length} matching restaurant${
+                      restaurants.length === 1 ? '' : 's'
+                    } in ${selectedCity}${
+                      activeCategory !== 'All' ? ` • ${activeCategory}` : ''
+                    }${searchQuery.trim() ? ` for "${searchQuery.trim()}"` : ''}.`}
             </p>
           </div>
 
@@ -48,20 +52,34 @@ export default function FeaturedRestaurants({
             <div className="w-14 h-14 rounded-2xl bg-injera text-forest flex items-center justify-center mx-auto mb-4">
               <Store className="w-7 h-7 text-spice" />
             </div>
-            <h3 className="font-display font-bold text-xl text-forest">
-              No matching restaurants found
-            </h3>
-            <p className="text-sm text-charcoal/70 mt-2">
-              Try searching for another dish like <strong>Doro Wot</strong>, <strong>Tibs</strong>,
-              or reset your category filter.
-            </p>
-            <button
-              type="button"
-              onClick={onResetFilters}
-              className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest text-injera text-sm font-bold hover:bg-forest-600 transition-colors"
-            >
-              Reset Discovery Filters
-            </button>
+            {!hasCityRestaurants ? (
+              <>
+                <h3 className="font-display font-bold text-xl text-forest">
+                  Coming soon to {selectedCity}
+                </h3>
+                <p className="text-sm text-charcoal/70 mt-2">
+                  We&apos;re onboarding partner kitchens in {selectedCity}. Switch back to{' '}
+                  <strong>Addis Ababa</strong> to browse open restaurants.
+                </p>
+              </>
+            ) : (
+              <>
+                <h3 className="font-display font-bold text-xl text-forest">
+                  No matching restaurants found
+                </h3>
+                <p className="text-sm text-charcoal/70 mt-2">
+                  Try searching for another dish like <strong>Doro Wot</strong>,{' '}
+                  <strong>Tibs</strong>, or reset your category filter.
+                </p>
+                <button
+                  type="button"
+                  onClick={onResetFilters}
+                  className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest text-injera text-sm font-bold hover:bg-forest-600 transition-colors"
+                >
+                  Reset Discovery Filters
+                </button>
+              </>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

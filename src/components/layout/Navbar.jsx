@@ -185,29 +185,45 @@ export default function Navbar({
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-charcoal/10 px-4 py-4 space-y-4 shadow-elevated">
-          {/* Mobile Location Pill */}
-          <div className="rounded-2xl bg-injera p-3">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-forest mb-2">
-              <MapPin className="w-3.5 h-3.5 text-spice" />
-              Delivering to: {selectedCity} • {selectedArea}
+        <div className="lg:hidden bg-white border-t border-charcoal/10 px-4 py-4 space-y-4 shadow-elevated max-h-[calc(100dvh-6rem)] overflow-y-auto">
+          {/* Mobile Location Picker */}
+          <div className="rounded-2xl bg-injera p-3 space-y-2">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-forest">
+              <MapPin className="w-3.5 h-3.5 text-spice shrink-0" />
+              <span>
+                Delivering to: {selectedCity} • {selectedArea}
+              </span>
             </div>
-            <div className="flex flex-wrap gap-1.5">
-              {DELIVERY_CITIES[0].areas.slice(0, 6).map((area) => (
-                <button
-                  key={area}
-                  type="button"
-                  onClick={() => {
-                    onSelectLocation('Addis Ababa', area);
-                  }}
-                  className={`px-2.5 py-1 rounded-full text-xs font-semibold ${
-                    selectedCity === 'Addis Ababa' && selectedArea === area
-                      ? 'bg-forest text-injera'
-                      : 'bg-white text-charcoal/80'
-                  }`}
-                >
-                  {area}
-                </button>
+            <div className="space-y-2">
+              {DELIVERY_CITIES.map((cityObj) => (
+                <div key={cityObj.city} className="rounded-xl bg-white/70 p-2">
+                  <div className="text-xs font-bold text-forest px-1 mb-1.5">
+                    {cityObj.city}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {cityObj.areas.map((area) => {
+                      const active =
+                        selectedCity === cityObj.city && selectedArea === area;
+                      return (
+                        <button
+                          key={area}
+                          type="button"
+                          onClick={() => {
+                            onSelectLocation(cityObj.city, area);
+                            setMobileMenuOpen(false);
+                          }}
+                          className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-colors ${
+                            active
+                              ? 'bg-forest text-injera'
+                              : 'bg-white text-charcoal/80 hover:bg-spice/15 hover:text-spice-700'
+                          }`}
+                        >
+                          {area}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
