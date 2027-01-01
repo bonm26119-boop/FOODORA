@@ -16,6 +16,8 @@ import { formatETB } from '../../utils/formatters';
 export default function Navbar({
   selectedCity,
   selectedArea,
+  cartButtonRef,
+  onCartOpen,
   onSelectLocation,
   onNavigateSection,
   onPreviewNotice,
@@ -139,11 +141,9 @@ export default function Navbar({
 
             <button
               type="button"
-              onClick={() =>
-                onPreviewNotice(
-                  'Cart and checkout are planned and unavailable in this demo.'
-                )
-              }
+              ref={cartButtonRef}
+              onClick={onCartOpen}
+              aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
               className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-forest text-injera hover:bg-forest-600 transition-all shadow-sm text-sm font-semibold"
             >
               <ShoppingBag className="w-4 h-4 text-spice" />

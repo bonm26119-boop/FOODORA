@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Info, X } from 'lucide-react';
 import Navbar from './components/layout/Navbar';
 import HeroSection from './components/home/HeroSection';
@@ -8,8 +8,8 @@ import SignatureDishesSection from './components/home/SignatureDishesSection';
 import HowItWorksSection from './components/home/HowItWorksSection';
 import EcosystemRolesSection from './components/home/EcosystemRolesSection';
 import Footer from './components/layout/Footer';
+import CartPanel from './components/cart/CartPanel';
 import { SAMPLE_RESTAURANTS } from './data/ethiopianMarketplace';
-import { formatETB } from './utils/formatters';
 
 export default function App() {
   const [selectedCity, setSelectedCity] = useState('Addis Ababa');
@@ -17,6 +17,9 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [toastMessage, setToastMessage] = useState(null);
+  const [cartItems, setCartItems] = useState([]);
+  const [isCartOpen, setIsCartOpen] = useState(false);
+  const cartButtonRef = useRef(null);
 
   const showToast = (message) => {
     setToastMessage(message);
@@ -45,6 +48,30 @@ export default function App() {
     });
   }, [cityRestaurants, activeCategory, searchQuery]);
 
+  const cartLines = cartItems;
+
+  const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+  const cartSubtotal = cartLines.reduce(
+    (total, item) => total + item.dish.price * item.quantity,
+    0
+  );
+  const deliveryFeeBreakdown = useMemo(() => {
+    const feesByRestaurant = new Map();
+    cartLines.forEach(({ restaurant }) => {
+      feesByRestaurant.set(restaurant.id, {
+        restaurantId: restaurant.id,
+        restaurantName: restaurant.name,
+        fee: restaurant.deliveryFee,
+      });
+    });
+    return Array.from(feesByRestaurant.values());
+  }, [cartLines]);
+  const deliveryFeeTotal = deliveryFeeBreakdown.reduce(
+    (total, item) => total + item.fee,
+    0
+  );
+  const cartTotal = cartSubtotal + deliveryFeeTotal;
+
   const scrollToSection = (sectionId) => {
     const el = document.getElementById(sectionId);
     if (el) {
@@ -68,11 +95,72 @@ export default function App() {
     setSearchQuery('');
   };
 
+  const handleAddDishToCart = (dish) => {
+    if (cityRestaurants.length === 0) {
+      showToast(`No sample restaurants are listed in ${selectedCity}; adding is unavailable.`);
+      return;
+    }
+
+    const restaurant = SAMPLE_RESTAURANTS.find(
+      (sampleRestaurant) => sampleRestaurant.name === dish.restaurantName
+    );
+    if (
+      !restaurant ||
+      restaurant.city !== selectedCity ||
+      !cityRestaurants.some((cityRestaurant) => cityRestaurant.id === restaurant.id)
+    ) {
+      showToast(`No sample restaurant listing for ${dish.restaurantName} in ${selectedCity}.`);
+      return;
+    }
+
+    setCartItems((items) => {
+      const existingItem = items.find((item) => item.dish.id === dish.id);
+      if (existingItem) {
+        return items.map((item) =>
+          item.dish.id === dish.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+
+      return [...items, { dish, restaurant, quantity: 1 }];
+    });
+    showToast(`Added ${dish.name} to the sample cart.`);
+  };
+
+  const handleIncreaseCartItem = (dishId) => {
+    setCartItems((items) =>
+      items.map((item) =>
+        item.dish.id === dishId ? { ...item, quantity: item.quantity + 1 } : item
+      )
+    );
+  };
+
+  const handleDecreaseCartItem = (dishId) => {
+    setCartItems((items) =>
+      items.flatMap((item) => {
+        if (item.dish.id !== dishId) return [item];
+        if (item.quantity <= 1) return [];
+        return [{ ...item, quantity: item.quantity - 1 }];
+      })
+    );
+  };
+
+  const handleRemoveCartItem = (dishId) => {
+    setCartItems((items) => items.filter((item) => item.dish.id !== dishId));
+  };
+
+  const handleCloseCart = useCallback(() => {
+    setIsCartOpen(false);
+  }, []);
+
   return (
     <div id="top" className="min-h-screen flex flex-col bg-injera text-charcoal">
       <Navbar
         selectedCity={selectedCity}
         selectedArea={selectedArea}
+        cartButtonRef={cartButtonRef}
+        onCartOpen={() => setIsCartOpen(true)}
         onSelectLocation={(city, area) => {
           setSelectedCity(city);
           setSelectedArea(area);
@@ -80,8 +168,23 @@ export default function App() {
         }}
         onNavigateSection={scrollToSection}
         onPreviewNotice={showToast}
-        cartCount={0}
-        cartTotal={0}
+        cartCount={cartCount}
+        cartTotal={cartTotal}
+      />
+
+      <CartPanel
+        isOpen={isCartOpen}
+        onClose={handleCloseCart}
+        returnFocusRef={cartButtonRef}
+        items={cartLines}
+        subtotal={cartSubtotal}
+        deliveryFeeBreakdown={deliveryFeeBreakdown}
+        deliveryFees={deliveryFeeTotal}
+        total={cartTotal}
+        hasCityRestaurants={cityRestaurants.length > 0}
+        onIncrease={handleIncreaseCartItem}
+        onDecrease={handleDecreaseCartItem}
+        onRemove={handleRemoveCartItem}
       />
 
       <main className="flex-1">
@@ -116,11 +219,9 @@ export default function App() {
         />
 
         <SignatureDishesSection
-          onPreviewDish={(dish) =>
-            showToast(
-              `${dish.name} (${formatETB(dish.price)}) is a sample dish. Dish details and cart are not available in this demo.`
-            )
-          }
+          selectedCity={selectedCity}
+          cityRestaurants={cityRestaurants}
+          onAddDishToCart={handleAddDishToCart}
         />
 
         <HowItWorksSection />
