@@ -23,7 +23,6 @@ export const FOOD_CATEGORIES = [
     name: 'Traditional Ethiopian Food',
     shortName: 'Traditional',
     icon: 'Utensils',
-    count: 24,
     tagline: 'Heritage platters & festive feasts',
   },
   {
@@ -31,7 +30,6 @@ export const FOOD_CATEGORIES = [
     name: 'Injera and Wot',
     shortName: 'Injera & Wot',
     icon: 'Flame',
-    count: 19,
     tagline: 'Doro wot, shiro, misir & beyaynetu',
   },
   {
@@ -39,7 +37,6 @@ export const FOOD_CATEGORIES = [
     name: 'Tibs and Kitfo',
     shortName: 'Tibs & Kitfo',
     icon: 'Beef',
-    count: 16,
     tagline: 'Sizzling shekla tibs & spiced kitfo',
   },
   {
@@ -47,7 +44,6 @@ export const FOOD_CATEGORIES = [
     name: 'Fast Food',
     shortName: 'Fast Food',
     icon: 'Zap',
-    count: 14,
     tagline: 'Quick wraps, combos & crispy bites',
   },
   {
@@ -55,7 +51,6 @@ export const FOOD_CATEGORIES = [
     name: 'Pizza',
     shortName: 'Pizza',
     icon: 'Pizza',
-    count: 12,
     tagline: 'Stone-baked crusts & berbere specials',
   },
   {
@@ -63,7 +58,6 @@ export const FOOD_CATEGORIES = [
     name: 'Burgers',
     shortName: 'Burgers',
     icon: 'Sandwich',
-    count: 15,
     tagline: 'Double smash patties & spiced sauces',
   },
   {
@@ -71,7 +65,6 @@ export const FOOD_CATEGORIES = [
     name: 'Chicken',
     shortName: 'Chicken',
     icon: 'Drumstick',
-    count: 11,
     tagline: 'Char-grilled & golden spiced chicken',
   },
   {
@@ -79,7 +72,6 @@ export const FOOD_CATEGORIES = [
     name: 'Pasta',
     shortName: 'Pasta',
     icon: 'UtensilsCrossed',
-    count: 10,
     tagline: 'Addis-style penne, lasagna & sugo',
   },
   {
@@ -87,7 +79,6 @@ export const FOOD_CATEGORIES = [
     name: 'Drinks and Juices',
     shortName: 'Drinks & Juices',
     icon: 'Coffee',
-    count: 18,
     tagline: 'Spris juices, macchiato & jebena buna',
   },
   {
@@ -95,7 +86,6 @@ export const FOOD_CATEGORIES = [
     name: 'Desserts',
     shortName: 'Desserts',
     icon: 'CakeSlice',
-    count: 9,
     tagline: 'Honey pastries, tiramisu & gelatos',
   },
 ];

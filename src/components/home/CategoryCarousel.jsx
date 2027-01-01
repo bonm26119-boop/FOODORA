@@ -27,7 +27,11 @@ const ICON_MAP = {
   CakeSlice,
 };
 
-export default function CategoryCarousel({ activeCategory, onSelectCategory }) {
+export default function CategoryCarousel({
+  activeCategory,
+  restaurants,
+  onSelectCategory,
+}) {
   return (
     <section id="categories" className="py-12 sm:py-16 bg-injera">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -116,7 +120,11 @@ export default function CategoryCarousel({ activeCategory, onSelectCategory }) {
                         : 'bg-injera text-charcoal/70'
                     }`}
                   >
-                    {category.count}
+                    {
+                      restaurants.filter((restaurant) =>
+                        restaurant.categories.includes(category.name)
+                      ).length
+                    }
                   </span>
                 </div>
 

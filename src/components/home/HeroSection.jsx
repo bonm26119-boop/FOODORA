@@ -16,6 +16,7 @@ export default function HeroSection({
   selectedCity,
   selectedArea,
   hasCityRestaurants,
+  sampleKitchenCount,
   searchQuery,
   onSearchChange,
   onQuickSearch,
@@ -129,9 +130,11 @@ export default function HeroSection({
             <div className="grid grid-cols-3 gap-4 pt-3 max-w-lg border-t border-injera/15">
               <div>
                 <div className="font-display text-xl sm:text-2xl font-extrabold text-white">
-                  45+
+                  {sampleKitchenCount}
                 </div>
-                <div className="text-xs text-injera/75">Vetted Kitchens</div>
+                <div className="text-xs text-injera/75">
+                  Sample Kitchen{sampleKitchenCount === 1 ? '' : 's'}
+                </div>
               </div>
               <div>
                 <div className="font-display text-xl sm:text-2xl font-extrabold text-spice">

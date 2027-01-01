@@ -54,6 +54,7 @@ export default function App() {
 
   const handleSelectCategory = (categoryName) => {
     setActiveCategory(categoryName);
+    setSearchQuery('');
     scrollToSection('featured-restaurants');
   };
 
@@ -88,6 +89,7 @@ export default function App() {
           selectedCity={selectedCity}
           selectedArea={selectedArea}
           hasCityRestaurants={cityRestaurants.length > 0}
+          sampleKitchenCount={cityRestaurants.length}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           onQuickSearch={handleQuickSearch}
@@ -95,6 +97,7 @@ export default function App() {
 
         <CategoryCarousel
           activeCategory={activeCategory}
+          restaurants={cityRestaurants}
           onSelectCategory={handleSelectCategory}
         />
 
