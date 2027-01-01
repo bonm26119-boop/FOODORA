@@ -13,7 +13,7 @@ export default function Footer({ onNavigateSection }) {
           <div className="space-y-4">
             <FoodoraLogo variant="dark" size="md" showTagline />
             <p className="text-sm text-injera/75 leading-relaxed">
-              Connecting Ethiopian food lovers with beloved local kitchens, dedicated riders, and transparent ETB ordering.
+              FOODORA demo with sample restaurant listings and ETB examples.
             </p>
           </div>
 
@@ -55,7 +55,7 @@ export default function Footer({ onNavigateSection }) {
                   onClick={() => onNavigateSection('how-it-works')}
                   className="hover:text-spice transition-colors"
                 >
-                  How Delivery Works
+                  Planned Delivery Flow
                 </button>
               </li>
             </ul>
@@ -63,7 +63,7 @@ export default function Footer({ onNavigateSection }) {
 
           <div>
             <h4 className="font-display font-bold text-sm uppercase tracking-wider text-spice mb-3">
-              Ethiopian Cities
+              Demo Locations
             </h4>
             <ul className="space-y-2 text-sm text-injera/80">
               <li className="inline-flex items-center gap-2">
@@ -80,28 +80,28 @@ export default function Footer({ onNavigateSection }) {
               </li>
               <li className="inline-flex items-center gap-2 pt-1">
                 <Phone className="w-3.5 h-3.5 text-spice shrink-0" />
-                Support: +251 11 000 4500
+                Support contact unavailable in this demo
               </li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-display font-bold text-sm uppercase tracking-wider text-spice mb-3">
-              Payment Methods
+              Planned Payments
             </h4>
             <div className="space-y-2.5">
               <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-white/5 border border-white/10">
                 <Banknote className="w-5 h-5 text-spice shrink-0" />
                 <div>
-                  <div className="text-xs font-bold text-white">Cash on Delivery</div>
-                  <div className="text-[11px] text-injera/65">Available across all orders in ETB</div>
+                  <div className="text-xs font-bold text-white">Planned: Cash on Delivery</div>
+                  <div className="text-[11px] text-injera/65">Payments are unavailable in this demo.</div>
                 </div>
               </div>
               <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-white/5 border border-white/10 opacity-80">
                 <Smartphone className="w-5 h-5 text-injera/70 shrink-0" />
                 <div>
                   <div className="text-xs font-bold text-injera">Telebirr &amp; Mobile Pay</div>
-                  <div className="text-[11px] text-injera/60">Architecture ready — coming soon</div>
+                  <div className="text-[11px] text-injera/60">Planned; unavailable in this demo.</div>
                 </div>
               </div>
             </div>

@@ -74,7 +74,7 @@ export default function Navbar({
             {locationMenuOpen && (
               <div className="absolute left-0 mt-2 w-72 rounded-2xl bg-white shadow-elevated border border-charcoal/10 p-3 z-50">
                 <p className="text-xs font-bold uppercase tracking-wider text-charcoal/50 px-2 pb-2">
-                  Choose Ethiopian Delivery Zone
+                  Choose Demo Location
                 </p>
                 <div className="max-h-72 overflow-y-auto space-y-2">
                   {DELIVERY_CITIES.map((cityObj) => (
@@ -141,7 +141,7 @@ export default function Navbar({
               type="button"
               onClick={() =>
                 onPreviewNotice(
-                  'Shopping cart & multi-item checkout will activate in Phase 3 & Phase 4.'
+                  'Cart and checkout are planned and unavailable in this demo.'
                 )
               }
               className="inline-flex items-center gap-2 px-3 sm:px-4 py-2 rounded-full bg-forest text-injera hover:bg-forest-600 transition-all shadow-sm text-sm font-semibold"
@@ -160,7 +160,7 @@ export default function Navbar({
               type="button"
               onClick={() =>
                 onPreviewNotice(
-                  'Customer accounts & role sign-in arrive in Phase 5.'
+                  'Accounts and sign-in are planned and unavailable in this demo.'
                 )
               }
               className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full border border-forest/25 text-forest hover:bg-forest/5 font-semibold text-sm transition-colors"
@@ -246,7 +246,7 @@ export default function Navbar({
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
-                onPreviewNotice('Customer accounts & role sign-in arrive in Phase 5.');
+                onPreviewNotice('Accounts and sign-in are planned and unavailable in this demo.');
               }}
               className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-forest text-injera font-semibold text-sm"
             >

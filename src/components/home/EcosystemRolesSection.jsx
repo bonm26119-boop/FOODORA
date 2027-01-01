@@ -12,41 +12,41 @@ const PLATFORM_ROLES = [
     id: 'customers',
     icon: ShoppingBag,
     title: 'For Customers',
-    subtitle: 'Order in seconds',
+    subtitle: 'Accounts Planned',
     description:
-      'Discover vetted local restaurants, enter exact neighborhood directions, and pay Cash on Delivery.',
-    cta: 'Browse Kitchens',
+      'Browse sample restaurant listings. Accounts, ordering, and payments are planned.',
+    cta: 'Browse Sample Kitchens',
     target: 'featured-restaurants',
   },
   {
     id: 'restaurants',
     icon: Store,
     title: 'For Restaurants',
-    subtitle: 'Dedicated owner dashboard',
+    subtitle: 'Planned Dashboard',
     description:
-      'Manage your menu, ETB prices, dish availability, and incoming kitchen orders in one place.',
-    cta: 'Phase 6 Dashboard',
-    notice: 'Restaurant Owner Dashboard will be built in Phase 6.',
+      'Restaurant menus and order management are planned.',
+    cta: 'Planned Owner Dashboard',
+    notice: 'The restaurant owner dashboard is planned and unavailable in this demo.',
   },
   {
     id: 'delivery',
     icon: Bike,
     title: 'For Delivery Personnel',
-    subtitle: 'Clear rider assignments',
+    subtitle: 'Planned Delivery Tools',
     description:
-      'View assigned orders, customer phone numbers, ETB delivery fees, and confirm completed drop-offs.',
-    cta: 'Phase 7 Delivery Hub',
-    notice: 'Delivery Management Hub will be built in Phase 7.',
+      'Rider assignments and delivery tracking are planned.',
+    cta: 'Planned Delivery Hub',
+    notice: 'The delivery hub is planned and unavailable in this demo.',
   },
   {
     id: 'admin',
     icon: ShieldCheck,
     title: 'Platform Governance',
-    subtitle: 'Admin oversight',
+    subtitle: 'Planned Admin Tools',
     description:
-      'Approve partner restaurants, monitor platform orders, revenue in ETB, and delivery operations.',
-    cta: 'Phase 8 Admin Suite',
-    notice: 'Administrator Dashboard will be built in Phase 8.',
+      'Restaurant approvals and platform oversight are planned.',
+    cta: 'Planned Admin Suite',
+    notice: 'The admin suite is planned and unavailable in this demo.',
   },
 ];
 
@@ -60,14 +60,14 @@ export default function EcosystemRolesSection({ onNavigateSection, onPreviewNoti
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-spice">
-              One Connected Ethiopian Marketplace
+              Planned Marketplace Roles
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">
-              Built for Every Role on FOODORA
+              Planned Experiences for FOODORA Roles
             </h2>
           </div>
           <p className="text-sm text-injera/80 max-w-lg">
-            Four role-isolated experiences powered by clean architecture and Supabase Row Level Security.
+            Customer, restaurant, rider, and admin experiences are planned. This demo has no backend.
           </p>
         </div>
 

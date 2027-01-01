@@ -49,8 +49,12 @@ export default function HeroSection({
           <div className="lg:col-span-7 space-y-6 animate-fade-up">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-injera/10 border border-injera/20 text-xs sm:text-sm font-semibold text-injera">
               <Sparkles className="w-4 h-4 text-spice" />
-              <span>Ethiopia&apos;s Premier Multi-Restaurant Marketplace</span>
+              <span>FOODORA Food Demo</span>
             </div>
+
+            <p className="inline-block rounded-xl bg-injera/10 border border-injera/20 px-3.5 py-2 text-xs sm:text-sm font-semibold text-injera">
+              Demo only: listings are samples. Orders and payments are not available yet.
+            </p>
 
             <div className="space-y-3">
               <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-injera">
@@ -58,18 +62,17 @@ export default function HeroSection({
                 <span className="text-spice inline-block">Our Delivery.</span>
               </h1>
               <p className="text-base sm:text-lg text-injera/85 max-w-2xl leading-relaxed">
-                From rich <strong className="text-white font-semibold">Doro Wot</strong> and sizzling{' '}
-                <strong className="text-white font-semibold">Derek Tibs</strong> to wood-fired pizza and
-                freshly pressed <strong className="text-white font-semibold">Spris juice</strong> —{' '}
                 {hasCityRestaurants ? (
                   <>
-                    discover trusted Ethiopian kitchens in{' '}
-                    <span className="text-spice font-semibold">{selectedCity}</span>{' '}
-                    with clear ETB pricing and Cash on Delivery.
+                    Browse sample dishes such as{' '}
+                    <strong className="text-white font-semibold">Doro Wot</strong>,{' '}
+                    <strong className="text-white font-semibold">Derek Tibs</strong>, pizza, and{' '}
+                    <strong className="text-white font-semibold">Spris juice</strong> in sample listings for{' '}
+                    <span className="text-spice font-semibold">{selectedCity}</span>.
                   </>
                 ) : (
                   <>
-                    our kitchens are coming soon to{' '}
+                    no sample restaurant listings are available in{' '}
                     <span className="text-spice font-semibold">{selectedCity}</span>.
                   </>
                 )}
@@ -112,7 +115,7 @@ export default function HeroSection({
             {/* Quick Craving Pills */}
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <span className="text-xs font-semibold uppercase tracking-wider text-injera/60 mr-1">
-                Popular now:
+                Try a sample search:
               </span>
               {POPULAR_CRAVINGS.map((term) => (
                 <button
@@ -140,11 +143,11 @@ export default function HeroSection({
                 <div className="font-display text-xl sm:text-2xl font-extrabold text-spice">
                   25–40m
                 </div>
-                <div className="text-xs text-injera/75">Avg. Delivery</div>
+                <div className="text-xs text-injera/75">Sample Delivery Time</div>
               </div>
               <div>
                 <div className="font-display text-xl sm:text-2xl font-extrabold text-white">
-                  ETB
+                  Planned
                 </div>
                 <div className="text-xs text-injera/75">Cash on Delivery</div>
               </div>
@@ -157,7 +160,7 @@ export default function HeroSection({
               {!heroImgError ? (
                 <img
                   src="/images/hero-feast.jpg"
-                  alt="Authentic Ethiopian Injera, Doro Wot, Misir Wot, and Beyaynetu served on a woven Mesob"
+                  alt="Sample Ethiopian injera, Doro Wot, Misir Wot, and Beyaynetu served on a woven Mesob"
                   onError={() => setHeroImgError(true)}
                   className="w-full h-full object-cover"
                 />
@@ -165,7 +168,7 @@ export default function HeroSection({
                 <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-forest-700 via-forest-800 to-charcoal">
                   <Flame className="w-12 h-12 text-spice mb-3" />
                   <p className="font-display text-xl font-bold text-injera">
-                    Authentic Mesob Feast
+                    Sample Mesob Feast
                   </p>
                   <p className="text-sm text-injera/70 mt-1">
                     Fresh Red Teff Injera • Doro Wot • Beyaynetu
@@ -185,7 +188,7 @@ export default function HeroSection({
                   </div>
                   <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-spice text-white text-xs font-bold shadow-md">
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>COD Ready</span>
+                    <span>Planned: Cash on Delivery</span>
                   </div>
                 </div>
               )}
@@ -196,7 +199,7 @@ export default function HeroSection({
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <span className="text-[11px] font-bold uppercase tracking-wider text-spice-600">
-                        Featured Platter
+                        Sample Platter
                       </span>
                       <h2 className="font-display font-bold text-base sm:text-lg text-forest leading-tight">
                         Royal Doro Wot &amp; Beyaynetu

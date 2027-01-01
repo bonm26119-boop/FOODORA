@@ -76,7 +76,7 @@ export default function App() {
         onSelectLocation={(city, area) => {
           setSelectedCity(city);
           setSelectedArea(area);
-          showToast(`Delivery zone updated to ${area}, ${city}.`);
+          showToast(`Demo location set to ${area}, ${city}.`);
         }}
         onNavigateSection={scrollToSection}
         onPreviewNotice={showToast}
@@ -110,7 +110,7 @@ export default function App() {
           onResetFilters={handleResetFilters}
           onInspectRestaurant={(restaurant) =>
             showToast(
-              `${restaurant.name} (${restaurant.area}) — full menu & ordering opens in Phase 2 & 3.`
+              `${restaurant.name} (${restaurant.area}) is a sample listing. Full menus and ordering are not available in this demo.`
             )
           }
         />
@@ -118,7 +118,7 @@ export default function App() {
         <SignatureDishesSection
           onPreviewDish={(dish) =>
             showToast(
-              `${dish.name} (${formatETB(dish.price)}) from ${dish.restaurantName} — item detail modal & cart launch in Phase 3.`
+              `${dish.name} (${formatETB(dish.price)}) is a sample dish. Dish details and cart are not available in this demo.`
             )
           }
         />

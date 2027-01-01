@@ -38,10 +38,10 @@ export default function CategoryCarousel({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-spice-600">
-              Curated Ethiopian &amp; Urban Flavors
+              Sample Ethiopian &amp; Urban Flavors
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-forest mt-1">
-              Explore by Food Category
+              Explore Sample Categories
             </h2>
           </div>
 
@@ -84,7 +84,7 @@ export default function CategoryCarousel({
                 activeCategory === 'All' ? 'text-injera/80' : 'text-charcoal/60'
               }`}
             >
-              Every Ethiopian &amp; urban kitchen
+              Browse sample restaurant categories
             </div>
           </button>
 

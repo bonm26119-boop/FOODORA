@@ -31,14 +31,14 @@ export default function SignatureDishesSection({ onPreviewDish }) {
           <div>
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-spice-600">
               <Sparkles className="w-3.5 h-3.5" />
-              Most Ordered Across Addis
+              Sample Dishes from Addis Ababa
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-forest mt-1">
               Signature Ethiopian Cravings
             </h2>
           </div>
           <p className="text-sm text-charcoal/70 max-w-md">
-            Prepared fresh to order with authentic berbere, mitmita, niter kibbeh, and seasonal Ethiopian produce.
+            Sample dish descriptions and prices; ordering is not available in this demo.
           </p>
         </div>
 
