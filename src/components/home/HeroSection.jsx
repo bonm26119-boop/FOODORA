@@ -15,6 +15,7 @@ const POPULAR_CRAVINGS = ['Doro Wot', 'Derek Tibs', 'Kitfo', 'Beyaynetu', 'Pizza
 export default function HeroSection({
   selectedCity,
   selectedArea,
+  hasCityRestaurants,
   searchQuery,
   onSearchChange,
   onQuickSearch,
@@ -58,9 +59,19 @@ export default function HeroSection({
               <p className="text-base sm:text-lg text-injera/85 max-w-2xl leading-relaxed">
                 From rich <strong className="text-white font-semibold">Doro Wot</strong> and sizzling{' '}
                 <strong className="text-white font-semibold">Derek Tibs</strong> to wood-fired pizza and
-                freshly pressed <strong className="text-white font-semibold">Spris juice</strong> — discover
-                trusted Ethiopian kitchens in <span className="text-spice font-semibold">{selectedCity}</span>{' '}
-                with clear ETB pricing and Cash on Delivery.
+                freshly pressed <strong className="text-white font-semibold">Spris juice</strong> —{' '}
+                {hasCityRestaurants ? (
+                  <>
+                    discover trusted Ethiopian kitchens in{' '}
+                    <span className="text-spice font-semibold">{selectedCity}</span>{' '}
+                    with clear ETB pricing and Cash on Delivery.
+                  </>
+                ) : (
+                  <>
+                    our kitchens are coming soon to{' '}
+                    <span className="text-spice font-semibold">{selectedCity}</span>.
+                  </>
+                )}
               </p>
             </div>
 
@@ -82,7 +93,7 @@ export default function HeroSection({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => onSearchChange(e.target.value)}
-                  placeholder="Search Doro Wot, Kitfo, Bole restaurants..."
+                  placeholder="Search Doro Wot, Kitfo, restaurants..."
                   className="w-full py-2 text-sm sm:text-base text-charcoal placeholder:text-charcoal/45 focus:outline-none bg-transparent"
                   aria-label="Search Ethiopian dishes or restaurants"
                 />
@@ -162,41 +173,49 @@ export default function HeroSection({
               {/* Subtle gradient overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/15 to-transparent" />
 
-              {/* Top Floating Badge */}
-              <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-charcoal/80 backdrop-blur-md text-xs font-semibold text-injera border border-white/10">
-                  <Clock className="w-3.5 h-3.5 text-spice" />
-                  <span>25–35 min in {selectedArea}</span>
+              {hasCityRestaurants && (
+                /* Top Floating Badge */
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-charcoal/80 backdrop-blur-md text-xs font-semibold text-injera border border-white/10">
+                    <Clock className="w-3.5 h-3.5 text-spice" />
+                    <span>Sample: 25–35 min</span>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-spice text-white text-xs font-bold shadow-md">
+                    <ShieldCheck className="w-3.5 h-3.5" />
+                    <span>COD Ready</span>
+                  </div>
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-spice text-white text-xs font-bold shadow-md">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>COD Ready</span>
-                </div>
-              </div>
+              )}
 
               {/* Bottom Floating Dish Card */}
               <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-injera/95 backdrop-blur-md p-4 text-charcoal shadow-elevated border border-white/60 animate-float-slow">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-spice-600">
-                      Bole Featured Platter
-                    </span>
-                    <h2 className="font-display font-bold text-base sm:text-lg text-forest leading-tight">
-                      Royal Doro Wot &amp; Beyaynetu
-                    </h2>
-                    <p className="text-xs text-charcoal/70 mt-0.5">
-                      Yod Abyssinia Kitchen • 100% Red Teff Injera
-                    </p>
-                  </div>
-                  <div className="text-right shrink-0">
-                    <div className="font-display font-extrabold text-lg text-forest">
-                      {formatETB(540)}
+                {hasCityRestaurants ? (
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-spice-600">
+                        Featured Platter
+                      </span>
+                      <h2 className="font-display font-bold text-base sm:text-lg text-forest leading-tight">
+                        Royal Doro Wot &amp; Beyaynetu
+                      </h2>
+                      <p className="text-xs text-charcoal/70 mt-0.5">
+                        Yod Abyssinia Kitchen • 100% Red Teff Injera
+                      </p>
                     </div>
-                    <div className="text-[11px] font-medium text-charcoal/60">
-                      Delivery {formatETB(60)}
+                    <div className="text-right shrink-0">
+                      <div className="font-display font-extrabold text-lg text-forest">
+                        {formatETB(540)}
+                      </div>
+                      <div className="text-[11px] font-medium text-charcoal/60">
+                        Delivery {formatETB(60)}
+                      </div>
                     </div>
                   </div>
-                </div>
+                ) : (
+                  <p className="font-display font-bold text-base sm:text-lg text-forest leading-tight">
+                    Coming soon to {selectedCity}
+                  </p>
+                )}
               </div>
             </div>
           </div>
