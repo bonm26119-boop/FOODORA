@@ -46,15 +46,6 @@ export default function RestaurantCard({ restaurant, onInspectRestaurant }) {
             <MapPin className="w-3.5 h-3.5 text-spice" />
             {restaurant.area}, {restaurant.city}
           </span>
-          <span
-            className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
-              restaurant.isOpen
-                ? 'bg-forest/90 text-injera border border-injera/20'
-                : 'bg-charcoal/80 text-injera/70'
-            }`}
-          >
-            {restaurant.isOpen ? 'Open Now' : 'Closed'}
-          </span>
         </div>
       </div>
 

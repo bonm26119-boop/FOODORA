@@ -5,30 +5,30 @@ const STEPS = [
   {
     step: '01',
     icon: MapPinned,
-    title: 'Select Your Area',
+    title: 'Choose a Demo Location',
     description:
-      'Pick your city and neighborhood — Bole, Kazanchis, Piassa, Sarbet, Hawassa, or Adama — to see kitchens delivering near you.',
+      'Browse sample restaurant listings by city and neighborhood.',
   },
   {
     step: '02',
     icon: Utensils,
-    title: 'Choose Meals in ETB',
+    title: 'Browse Sample Dishes',
     description:
-      'Browse authentic Doro Wot, sizzling Tibs, Kitfo, pizza, or fresh Spris juices with transparent Ethiopian Birr pricing.',
+      'View sample dishes and ETB prices. Ordering is not available in this demo.',
   },
   {
     step: '03',
     icon: Bike,
-    title: 'Track Delivery Status',
+    title: 'Planned: Delivery Tracking',
     description:
-      'Follow clear delivery milestones from kitchen prep to Assigned, Picked Up, On the Way, and Delivered.',
+      'Delivery tracking is planned and is not available in this demo.',
   },
   {
     step: '04',
     icon: Banknote,
-    title: 'Cash on Delivery',
+    title: 'Planned: Payments',
     description:
-      'Pay safely in cash when your order arrives at your door — with Telebirr & local mobile money support built into our roadmap.',
+      'Cash on delivery and mobile payments are planned. Payments are not available in this demo.',
   },
 ];
 
@@ -41,10 +41,10 @@ export default function HowItWorksSection() {
             Designed for Ethiopia
           </span>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-forest mt-1">
-            From Kitchen Mesob to Your Doorstep
+            Planned Delivery Flow
           </h2>
           <p className="text-sm sm:text-base text-charcoal/70 mt-2">
-            Built around real Ethiopian neighborhoods, detailed drop-off instructions, and reliable Cash on Delivery.
+            Delivery tracking and payment options are planned; neither is available in this demo.
           </p>
         </div>
 

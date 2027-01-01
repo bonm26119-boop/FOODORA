@@ -17,17 +17,17 @@ export default function FeaturedRestaurants({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-spice-600">
-              Handpicked Partners
+              Sample Restaurant Listings
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-forest mt-1">
-              Featured Ethiopian Restaurants
+              Sample Ethiopian Restaurants
             </h2>
             <p className="text-sm text-charcoal/70 mt-1">
               {!hasCityRestaurants
-                ? `We are onboarding partner kitchens in ${selectedCity} — check back soon.`
+                ? `No sample restaurant listings are available for ${selectedCity} yet.`
                 : activeCategory === 'All' && !searchQuery.trim()
-                  ? `Trusted ${selectedCity} kitchens delivering hot meals with transparent ETB fees.`
-                  : `Showing ${restaurants.length} matching restaurant${
+                  ? `Sample restaurant listings in ${selectedCity}.`
+                  : `Showing ${restaurants.length} matching sample restaurant${
                       restaurants.length === 1 ? '' : 's'
                     } in ${selectedCity}${
                       activeCategory !== 'All' ? ` • ${activeCategory}` : ''
@@ -55,11 +55,11 @@ export default function FeaturedRestaurants({
             {!hasCityRestaurants ? (
               <>
                 <h3 className="font-display font-bold text-xl text-forest">
-                  Coming soon to {selectedCity}
+                  No sample restaurants in {selectedCity}
                 </h3>
                 <p className="text-sm text-charcoal/70 mt-2">
-                  We&apos;re onboarding partner kitchens in {selectedCity}. Switch back to{' '}
-                  <strong>Addis Ababa</strong> to browse open restaurants.
+                  This demo has no sample restaurant listings for {selectedCity}. Switch to{' '}
+                  <strong>Addis Ababa</strong> to browse sample listings.
                 </p>
               </>
             ) : (
