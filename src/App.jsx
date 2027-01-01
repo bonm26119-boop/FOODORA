@@ -87,6 +87,7 @@ export default function App() {
         <HeroSection
           selectedCity={selectedCity}
           selectedArea={selectedArea}
+          hasCityRestaurants={cityRestaurants.length > 0}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           onQuickSearch={handleQuickSearch}
