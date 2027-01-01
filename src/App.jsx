@@ -22,10 +22,15 @@ export default function App() {
     setToastMessage(message);
   };
 
+  const cityRestaurants = useMemo(
+    () => SAMPLE_RESTAURANTS.filter((restaurant) => restaurant.city === selectedCity),
+    [selectedCity]
+  );
+
   const filteredRestaurants = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    return SAMPLE_RESTAURANTS.filter((restaurant) => {
+    return cityRestaurants.filter((restaurant) => {
       const matchesCategory =
         activeCategory === 'All' || restaurant.categories.includes(activeCategory);
 
@@ -38,7 +43,7 @@ export default function App() {
 
       return matchesCategory && matchesSearch;
     });
-  }, [activeCategory, searchQuery]);
+  }, [cityRestaurants, activeCategory, searchQuery]);
 
   const scrollToSection = (sectionId) => {
     const el = document.getElementById(sectionId);
@@ -94,6 +99,8 @@ export default function App() {
 
         <FeaturedRestaurants
           restaurants={filteredRestaurants}
+          selectedCity={selectedCity}
+          hasCityRestaurants={cityRestaurants.length > 0}
           activeCategory={activeCategory}
           searchQuery={searchQuery}
           onResetFilters={handleResetFilters}
