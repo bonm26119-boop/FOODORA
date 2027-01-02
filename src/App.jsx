@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, Info, X } from 'lucide-react';
 import Navbar from './components/layout/Navbar';
 import HeroSection from './components/home/HeroSection';
@@ -9,7 +9,71 @@ import HowItWorksSection from './components/home/HowItWorksSection';
 import EcosystemRolesSection from './components/home/EcosystemRolesSection';
 import Footer from './components/layout/Footer';
 import CartPanel from './components/cart/CartPanel';
-import { SAMPLE_RESTAURANTS } from './data/ethiopianMarketplace';
+import { SAMPLE_RESTAURANTS, SIGNATURE_DISHES } from './data/ethiopianMarketplace';
+
+const CART_STORAGE_KEY = 'foodora-cart';
+const MAX_DISH_QUANTITY = 99;
+const SIGNATURE_DISHES_BY_ID = new Map(
+  SIGNATURE_DISHES.map((dish) => [dish.id, dish])
+);
+
+function findRestaurantForDish(dish) {
+  return SAMPLE_RESTAURANTS.find((restaurant) => restaurant.name === dish.restaurantName);
+}
+
+function loadCartItems() {
+  try {
+    const savedCart = window.localStorage.getItem(CART_STORAGE_KEY);
+    if (savedCart === null) return [];
+
+    const parsedCart = JSON.parse(savedCart);
+    if (!Array.isArray(parsedCart)) {
+      console.warn('Saved cart data has an invalid format; starting with an empty cart.');
+      return [];
+    }
+
+    const quantitiesByDish = new Map();
+    let ignoredEntry = false;
+
+    parsedCart.forEach((entry) => {
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+        ignoredEntry = true;
+        return;
+      }
+
+      const dish =
+        typeof entry.dishId === 'string'
+          ? SIGNATURE_DISHES_BY_ID.get(entry.dishId)
+          : undefined;
+      if (
+        !dish ||
+        !findRestaurantForDish(dish) ||
+        !Number.isSafeInteger(entry.quantity) ||
+        entry.quantity < 1
+      ) {
+        ignoredEntry = true;
+        return;
+      }
+
+      const nextQuantity =
+        (quantitiesByDish.get(dish.id) || 0) +
+        Math.min(entry.quantity, MAX_DISH_QUANTITY);
+      quantitiesByDish.set(dish.id, Math.min(nextQuantity, MAX_DISH_QUANTITY));
+    });
+
+    if (ignoredEntry) {
+      console.warn('Invalid saved cart entries were ignored.');
+    }
+
+    return Array.from(quantitiesByDish, ([dishId, quantity]) => ({
+      dishId,
+      quantity,
+    }));
+  } catch (error) {
+    console.warn('Could not read the saved cart from localStorage.', error);
+    return [];
+  }
+}
 
 export default function App() {
   const [selectedCity, setSelectedCity] = useState('Addis Ababa');
@@ -17,9 +81,21 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [toastMessage, setToastMessage] = useState(null);
-  const [cartItems, setCartItems] = useState([]);
+  const [cartItems, setCartItems] = useState(loadCartItems);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const cartButtonRef = useRef(null);
+
+  useEffect(() => {
+    const savedCart = JSON.stringify(
+      cartItems.map(({ dishId, quantity }) => ({ dishId, quantity }))
+    );
+
+    try {
+      window.localStorage.setItem(CART_STORAGE_KEY, savedCart);
+    } catch (error) {
+      console.warn('Could not save the cart to localStorage.', error);
+    }
+  }, [cartItems]);
 
   const showToast = (message) => {
     setToastMessage(message);
@@ -48,7 +124,18 @@ export default function App() {
     });
   }, [cityRestaurants, activeCategory, searchQuery]);
 
-  const cartLines = cartItems;
+  const cartLines = useMemo(
+    () =>
+      cartItems.map(({ dishId, quantity }) => {
+        const dish = SIGNATURE_DISHES_BY_ID.get(dishId);
+        return {
+          dish,
+          restaurant: findRestaurantForDish(dish),
+          quantity,
+        };
+      }),
+    [cartItems]
+  );
 
   const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
   const cartSubtotal = cartLines.reduce(
@@ -101,9 +188,7 @@ export default function App() {
       return;
     }
 
-    const restaurant = SAMPLE_RESTAURANTS.find(
-      (sampleRestaurant) => sampleRestaurant.name === dish.restaurantName
-    );
+    const restaurant = findRestaurantForDish(dish);
     if (
       !restaurant ||
       restaurant.city !== selectedCity ||
@@ -113,17 +198,26 @@ export default function App() {
       return;
     }
 
+    const existingItem = cartItems.find((item) => item.dishId === dish.id);
+    if (existingItem?.quantity >= MAX_DISH_QUANTITY) {
+      showToast(`The maximum quantity per dish is ${MAX_DISH_QUANTITY}.`);
+      return;
+    }
+
     setCartItems((items) => {
-      const existingItem = items.find((item) => item.dish.id === dish.id);
+      const existingItem = items.find((item) => item.dishId === dish.id);
       if (existingItem) {
         return items.map((item) =>
-          item.dish.id === dish.id
-            ? { ...item, quantity: item.quantity + 1 }
+          item.dishId === dish.id
+            ? {
+                ...item,
+                quantity: Math.min(item.quantity + 1, MAX_DISH_QUANTITY),
+              }
             : item
         );
       }
 
-      return [...items, { dish, restaurant, quantity: 1 }];
+      return [...items, { dishId: dish.id, quantity: 1 }];
     });
     showToast(`Added ${dish.name} to the sample cart.`);
   };
@@ -131,7 +225,9 @@ export default function App() {
   const handleIncreaseCartItem = (dishId) => {
     setCartItems((items) =>
       items.map((item) =>
-        item.dish.id === dishId ? { ...item, quantity: item.quantity + 1 } : item
+        item.dishId === dishId
+          ? { ...item, quantity: Math.min(item.quantity + 1, MAX_DISH_QUANTITY) }
+          : item
       )
     );
   };
@@ -139,7 +235,7 @@ export default function App() {
   const handleDecreaseCartItem = (dishId) => {
     setCartItems((items) =>
       items.flatMap((item) => {
-        if (item.dish.id !== dishId) return [item];
+        if (item.dishId !== dishId) return [item];
         if (item.quantity <= 1) return [];
         return [{ ...item, quantity: item.quantity - 1 }];
       })
@@ -147,7 +243,7 @@ export default function App() {
   };
 
   const handleRemoveCartItem = (dishId) => {
-    setCartItems((items) => items.filter((item) => item.dish.id !== dishId));
+    setCartItems((items) => items.filter((item) => item.dishId !== dishId));
   };
 
   const handleCloseCart = useCallback(() => {
@@ -177,6 +273,7 @@ export default function App() {
         onClose={handleCloseCart}
         returnFocusRef={cartButtonRef}
         items={cartLines}
+        maxQuantity={MAX_DISH_QUANTITY}
         subtotal={cartSubtotal}
         deliveryFeeBreakdown={deliveryFeeBreakdown}
         deliveryFees={deliveryFeeTotal}

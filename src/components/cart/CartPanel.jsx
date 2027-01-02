@@ -7,6 +7,7 @@ export default function CartPanel({
   onClose,
   returnFocusRef,
   items,
+  maxQuantity,
   subtotal,
   deliveryFeeBreakdown,
   deliveryFees,
@@ -160,8 +161,9 @@ export default function CartPanel({
                   <button
                     type="button"
                     onClick={() => onIncrease(dish.id)}
+                    disabled={quantity >= maxQuantity}
                     aria-label={`Increase ${dish.name} quantity`}
-                    className="rounded-lg border border-charcoal/15 p-2 text-charcoal hover:bg-injera focus:outline-none focus-visible:ring-2 focus-visible:ring-spice"
+                    className="rounded-lg border border-charcoal/15 p-2 text-charcoal hover:bg-injera disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-spice"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
